@@ -1,0 +1,8 @@
+Dear Editor-in-Chief, Pattern Recognition,
+
+Please consider our original manuscript, "The Noise-Induced False-Inclusion Phase Transition in Class-Conditional Conformal Prediction: Sharp Limits, Sample Complexity, and Fixed-Sequence De-Noising," for publication as a Research Article in Pattern Recognition via the standard subscription publishing route. Fitting the journal's focus on statistical classification and uncertainty quantification, this paper establishes the exact asymptotic wrong-class false-inclusion floor for naive Mondrian conformal prediction under label noise and score separation, proves binary Bayes-score immunity alongside multi-class and instance-dependent counterexamples, derives a fixed-parameter binary sample-complexity lower bound, and introduces Seq-DIM-CP and a binary eta_1-invariance bound that outperform published PAC Algorithm 8 and bounded-uncertainty Algorithm 2 of Sesia, Wang, and Tong (JRSS-B, 2025) across 8 OpenML benchmarks (including OCR and remote-sensing classification) and real human label noise on CIFAR-10H using three freshly trained zero-overlap classifiers, while candidly documenting regimes where naive Mondrian or unconditional Algorithm 1 remains tighter. The manuscript is original, not under consideration elsewhere, and accompanied by separate Highlights, a Graphical Abstract, CRediT and competing-interest statements, and Elsevier's required Generative AI declaration.
+
+Sincerely,
+Aman Githala
+Computer Science, Faculty of Technology, University of Delhi
+amangithala51@ce.du.ac.in

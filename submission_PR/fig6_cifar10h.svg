@@ -1,0 +1,98 @@
+<svg viewBox="0 0 650 184" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:Georgia,serif;">
+<rect x="0" y="0" width="650" height="184" fill="#fff"/>
+<text x="184.0" y="13" text-anchor="middle" font-size="9.0" font-weight="bold" fill="#111">A. CIFAR-10H (72.8% MLP) K=10 Set Size</text>
+<line x1="46" y1="134.0" x2="322" y2="134.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="41" y="137.0" text-anchor="end" font-size="7.3" fill="#333">0</text>
+<line x1="46" y1="111.6" x2="322" y2="111.6" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="41" y="114.6" text-anchor="end" font-size="7.3" fill="#333">2</text>
+<line x1="46" y1="89.2" x2="322" y2="89.2" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="41" y="92.2" text-anchor="end" font-size="7.3" fill="#333">4</text>
+<line x1="46" y1="66.8" x2="322" y2="66.8" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="41" y="69.8" text-anchor="end" font-size="7.3" fill="#333">6</text>
+<line x1="46" y1="44.4" x2="322" y2="44.4" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="41" y="47.4" text-anchor="end" font-size="7.3" fill="#333">8</text>
+<line x1="46" y1="22.0" x2="322" y2="22.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="41" y="25.0" text-anchor="end" font-size="7.3" fill="#333">10</text>
+<rect x="52.1" y="113.0" width="7.6" height="21.0" fill="#7f8c8d"/>
+<rect x="60.7" y="110.9" width="7.6" height="23.1" fill="#e67e22"/>
+<rect x="69.3" y="97.8" width="7.6" height="36.2" fill="#c0392b"/>
+<rect x="77.9" y="110.2" width="7.6" height="23.8" fill="#2e86ab"/>
+<rect x="86.5" y="109.1" width="7.6" height="24.9" fill="#0d3b66"/>
+<text x="73.6" y="144" text-anchor="middle" font-size="6.9" fill="#222">&alpha;=0.10</text>
+<text x="73.6" y="153" text-anchor="middle" font-size="6.7" fill="#444">1-p</text>
+<rect x="107.3" y="110.5" width="7.6" height="23.5" fill="#7f8c8d"/>
+<rect x="115.9" y="108.4" width="7.6" height="25.6" fill="#e67e22"/>
+<rect x="124.5" y="88.4" width="7.6" height="45.6" fill="#c0392b"/>
+<rect x="133.1" y="107.3" width="7.6" height="26.7" fill="#2e86ab"/>
+<rect x="141.7" y="106.1" width="7.6" height="27.9" fill="#0d3b66"/>
+<text x="128.8" y="144" text-anchor="middle" font-size="6.9" fill="#222">&alpha;=0.10</text>
+<text x="128.8" y="153" text-anchor="middle" font-size="6.7" fill="#444">RAPS</text>
+<rect x="162.5" y="105.1" width="7.6" height="28.9" fill="#7f8c8d"/>
+<rect x="171.1" y="101.2" width="7.6" height="32.8" fill="#e67e22"/>
+<rect x="179.7" y="22.0" width="7.6" height="112.0" fill="#c0392b"/>
+<rect x="188.3" y="96.0" width="7.6" height="38.0" fill="#2e86ab"/>
+<rect x="196.9" y="96.8" width="7.6" height="37.2" fill="#0d3b66"/>
+<text x="184.0" y="144" text-anchor="middle" font-size="6.9" fill="#222">&alpha;=0.05</text>
+<text x="184.0" y="153" text-anchor="middle" font-size="6.7" fill="#444">1-p</text>
+<rect x="217.7" y="102.0" width="7.6" height="32.0" fill="#7f8c8d"/>
+<rect x="226.3" y="98.8" width="7.6" height="35.2" fill="#e67e22"/>
+<rect x="234.9" y="22.0" width="7.6" height="112.0" fill="#c0392b"/>
+<rect x="243.5" y="93.5" width="7.6" height="40.5" fill="#2e86ab"/>
+<rect x="252.1" y="93.8" width="7.6" height="40.2" fill="#0d3b66"/>
+<text x="239.2" y="144" text-anchor="middle" font-size="6.9" fill="#222">&alpha;=0.05</text>
+<text x="239.2" y="153" text-anchor="middle" font-size="6.7" fill="#444">APS</text>
+<rect x="272.9" y="102.0" width="7.6" height="32.0" fill="#7f8c8d"/>
+<rect x="281.5" y="97.1" width="7.6" height="36.9" fill="#e67e22"/>
+<rect x="290.1" y="22.0" width="7.6" height="112.0" fill="#c0392b"/>
+<rect x="298.7" y="84.1" width="7.6" height="49.9" fill="#2e86ab"/>
+<rect x="307.3" y="89.0" width="7.6" height="45.0" fill="#0d3b66"/>
+<text x="294.4" y="144" text-anchor="middle" font-size="6.9" fill="#222">&alpha;=0.05</text>
+<text x="294.4" y="153" text-anchor="middle" font-size="6.7" fill="#444">RAPS</text>
+<rect x="46" y="22" width="276" height="112" fill="none" stroke="#222" stroke-width="0.8"/>
+<text x="499.0" y="13" text-anchor="middle" font-size="9.0" font-weight="bold" fill="#111">B. Audited-&eta;&#x2080; dog_rare5 FPR (Alg 2 vs. PartID)</text>
+<line x1="374" y1="134.0" x2="624" y2="134.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="369" y="137.0" text-anchor="end" font-size="7.3" fill="#333">0.00</text>
+<line x1="374" y1="106.0" x2="624" y2="106.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="369" y="109.0" text-anchor="end" font-size="7.3" fill="#333">0.25</text>
+<line x1="374" y1="78.0" x2="624" y2="78.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="369" y="81.0" text-anchor="end" font-size="7.3" fill="#333">0.50</text>
+<line x1="374" y1="50.0" x2="624" y2="50.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="369" y="53.0" text-anchor="end" font-size="7.3" fill="#333">0.75</text>
+<line x1="374" y1="22.0" x2="624" y2="22.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="369" y="25.0" text-anchor="end" font-size="7.3" fill="#333">1.00</text>
+<rect x="387.2" y="22.0" width="17.0" height="112.0" fill="#c0392b"/>
+<text x="395.7" y="19.5" text-anchor="middle" font-size="6.3" fill="#c0392b">1.00</text>
+<rect x="406.2" y="101.8" width="17.0" height="32.2" fill="#2e86ab"/>
+<text x="414.7" y="99.3" text-anchor="middle" font-size="6.3" fill="#2e86ab">0.29</text>
+<rect x="425.2" y="100.6" width="17.0" height="33.4" fill="#0d3b66"/>
+<text x="433.7" y="98.1" text-anchor="middle" font-size="6.3" fill="#0d3b66">0.30</text>
+<text x="415.7" y="144" text-anchor="middle" font-size="7.2" fill="#222">m=500</text>
+<text x="415.7" y="153" text-anchor="middle" font-size="6.7" fill="#444">(e_hi=2.63%)</text>
+<rect x="470.5" y="22.0" width="17.0" height="112.0" fill="#c0392b"/>
+<text x="479.0" y="19.5" text-anchor="middle" font-size="6.3" fill="#c0392b">1.00</text>
+<rect x="489.5" y="101.1" width="17.0" height="32.9" fill="#2e86ab"/>
+<text x="498.0" y="98.6" text-anchor="middle" font-size="6.3" fill="#2e86ab">0.29</text>
+<rect x="508.5" y="99.5" width="17.0" height="34.5" fill="#0d3b66"/>
+<text x="517.0" y="97.0" text-anchor="middle" font-size="6.3" fill="#0d3b66">0.31</text>
+<text x="499.0" y="144" text-anchor="middle" font-size="7.2" fill="#222">m=1,000</text>
+<text x="499.0" y="153" text-anchor="middle" font-size="6.7" fill="#444">(e_hi=1.86%)</text>
+<rect x="553.8" y="22.0" width="17.0" height="112.0" fill="#c0392b"/>
+<text x="562.3" y="19.5" text-anchor="middle" font-size="6.3" fill="#c0392b">1.00</text>
+<rect x="572.8" y="104.5" width="17.0" height="29.5" fill="#2e86ab"/>
+<text x="581.3" y="102.0" text-anchor="middle" font-size="6.3" fill="#2e86ab">0.26</text>
+<rect x="591.8" y="103.0" width="17.0" height="31.0" fill="#0d3b66"/>
+<text x="600.3" y="100.5" text-anchor="middle" font-size="6.3" fill="#0d3b66">0.28</text>
+<text x="582.3" y="144" text-anchor="middle" font-size="7.2" fill="#222">m=2,000</text>
+<text x="582.3" y="153" text-anchor="middle" font-size="6.7" fill="#444">(e_hi=1.51%)</text>
+<rect x="374" y="22" width="250" height="112" fill="none" stroke="#222" stroke-width="0.8"/>
+<rect x="24" y="166" width="9" height="7" fill="#7f8c8d"/>
+<text x="36" y="172" font-size="7.2" fill="#222">Oracle</text>
+<rect x="69" y="166" width="9" height="7" fill="#e67e22"/>
+<text x="81" y="172" font-size="7.2" fill="#222">Naive</text>
+<rect x="112" y="166" width="9" height="7" fill="#c0392b"/>
+<text x="124" y="172" font-size="7.2" fill="#222">Alg 8 (A) / Alg 2 (B)</text>
+<rect x="212" y="166" width="9" height="7" fill="#2e86ab"/>
+<text x="224" y="172" font-size="7.2" fill="#222">Alg 1 (A) / PartID-KP (B)</text>
+<rect x="338" y="166" width="9" height="7" fill="#0d3b66"/>
+<text x="350" y="172" font-size="7.2" fill="#222">Seq-DIM (A) / PartID-EP (B)</text>
+</svg>

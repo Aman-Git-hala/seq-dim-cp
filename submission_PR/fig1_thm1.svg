@@ -1,0 +1,55 @@
+<svg viewBox="0 0 620 198" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:Georgia,serif;">
+<rect x="0" y="0" width="620" height="198" fill="#fff"/>
+<line x1="56" y1="154.0" x2="476" y2="154.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="50" y="157.0" text-anchor="end" font-size="7.9" fill="#333">0.0</text>
+<line x1="56" y1="126.8" x2="476" y2="126.8" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="50" y="129.8" text-anchor="end" font-size="7.9" fill="#333">0.2</text>
+<line x1="56" y1="99.6" x2="476" y2="99.6" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="50" y="102.6" text-anchor="end" font-size="7.9" fill="#333">0.4</text>
+<line x1="56" y1="72.4" x2="476" y2="72.4" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="50" y="75.4" text-anchor="end" font-size="7.9" fill="#333">0.6</text>
+<line x1="56" y1="45.2" x2="476" y2="45.2" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="50" y="48.2" text-anchor="end" font-size="7.9" fill="#333">0.8</text>
+<line x1="56" y1="18.0" x2="476" y2="18.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="50" y="21.0" text-anchor="end" font-size="7.9" fill="#333">1.0</text>
+<line x1="72.8" y1="18" x2="72.8" y2="154" stroke="#f0f2f5" stroke-width="0.7"/>
+<text x="72.8" y="166" text-anchor="middle" font-size="7.8" fill="#333">0.50</text>
+<line x1="156.8" y1="18" x2="156.8" y2="154" stroke="#f0f2f5" stroke-width="0.7"/>
+<text x="156.8" y="166" text-anchor="middle" font-size="7.8" fill="#333">0.60</text>
+<line x1="240.8" y1="18" x2="240.8" y2="154" stroke="#f0f2f5" stroke-width="0.7"/>
+<text x="240.8" y="166" text-anchor="middle" font-size="7.8" fill="#333">0.70</text>
+<line x1="324.8" y1="18" x2="324.8" y2="154" stroke="#f0f2f5" stroke-width="0.7"/>
+<text x="324.8" y="166" text-anchor="middle" font-size="7.8" fill="#333">0.80</text>
+<line x1="408.8" y1="18" x2="408.8" y2="154" stroke="#f0f2f5" stroke-width="0.7"/>
+<text x="408.8" y="166" text-anchor="middle" font-size="7.8" fill="#333">0.90</text>
+<line x1="450.8" y1="18" x2="450.8" y2="154" stroke="#f0f2f5" stroke-width="0.7"/>
+<text x="450.8" y="166" text-anchor="middle" font-size="7.8" fill="#333">0.95</text>
+<line x1="408.8" y1="18" x2="408.8" y2="154" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="3.5,2.5"/>
+<text x="404.8" y="29.0" text-anchor="end" font-size="7.5" fill="#c0392b">W&#x2081;&#x2081; = 1 &minus; &alpha; = 0.90</text>
+<polyline points="64.4,44.7 68.8,44.9 73.1,45.2 77.5,45.5 81.8,45.8 86.2,46.1 90.6,46.4 94.9,46.7 99.3,47.0 103.6,47.4 108.0,47.7 112.4,48.0 116.7,48.4 121.1,48.7 125.4,49.1 129.8,49.5 134.2,49.9 138.5,50.2 142.9,50.6 147.2,51.1 151.6,51.5 155.9,51.9 160.3,52.4 164.7,52.8 169.0,53.3 173.4,53.8 177.7,54.3 182.1,54.8 186.5,55.3 190.8,55.8 195.2,56.4 199.5,57.0 203.9,57.5 208.3,58.1 212.6,58.8 217.0,59.4 221.3,60.1 225.7,60.8 230.1,61.5 234.4,62.2 238.8,63.0 243.1,63.8 247.5,64.6 251.9,65.4 256.2,66.3 260.6,67.2 264.9,68.1 269.3,69.1 273.7,70.1 278.0,71.2 282.4,72.3 286.7,73.4 291.1,74.6 295.5,75.9 299.8,77.2 304.2,78.6 308.5,80.0 312.9,81.5 317.3,83.1 321.6,84.7 326.0,86.5 330.3,88.3 334.7,90.3 339.0,92.3 343.4,94.5 347.8,96.8 352.1,99.2 356.5,101.8 360.8,104.6 365.2,107.5 369.6,110.7 373.9,114.1 378.3,117.8 382.6,121.7 387.0,126.0 391.4,130.6 395.7,135.7 400.1,141.2 404.4,147.3 408.8,154.0 408.8,154.0 467.6,154.0" fill="none" stroke="#0d3b66" stroke-width="2.2"/>
+<circle cx="450.8" cy="154.0" r="3.2" fill="#fff" stroke="#0d3b66" stroke-width="1.5"/>
+<circle cx="417.2" cy="153.4" r="3.2" fill="#fff" stroke="#0d3b66" stroke-width="1.5"/>
+<circle cx="392.0" cy="131.7" r="3.2" fill="#fff" stroke="#0d3b66" stroke-width="1.5"/>
+<circle cx="372.8" cy="113.1" r="3.2" fill="#fff" stroke="#0d3b66" stroke-width="1.5"/>
+<circle cx="324.8" cy="86.6" r="3.2" fill="#fff" stroke="#0d3b66" stroke-width="1.5"/>
+<circle cx="252.8" cy="64.9" r="3.2" fill="#fff" stroke="#0d3b66" stroke-width="1.5"/>
+<circle cx="156.8" cy="51.9" r="3.2" fill="#fff" stroke="#0d3b66" stroke-width="1.5"/>
+<circle cx="72.8" cy="45.1" r="3.2" fill="#fff" stroke="#0d3b66" stroke-width="1.5"/>
+<polygon points="365.4,69.4 362.6,74.8 368.2,74.8" fill="#c0392b" opacity="0.85"/>
+<polygon points="367.6,107.0 364.8,112.4 370.4,112.4" fill="#c0392b" opacity="0.85"/>
+<polygon points="369.6,72.2 366.8,77.6 372.4,77.6" fill="#c0392b" opacity="0.85"/>
+<polygon points="371.7,100.1 368.9,105.5 374.5,105.5" fill="#c0392b" opacity="0.85"/>
+<polygon points="373.9,95.3 371.1,100.7 376.7,100.7" fill="#c0392b" opacity="0.85"/>
+<polygon points="375.9,108.6 373.1,114.0 378.7,114.0" fill="#c0392b" opacity="0.85"/>
+<polygon points="378.0,105.8 375.2,111.2 380.8,111.2" fill="#c0392b" opacity="0.85"/>
+<polygon points="380.1,106.4 377.3,111.8 382.9,111.8" fill="#c0392b" opacity="0.85"/>
+<line x1="490" y1="48" x2="512" y2="48" stroke="#0d3b66" stroke-width="2.2"/>
+<text x="517" y="51" font-size="7.7" fill="#222">Thm 1: 1 &minus; &alpha;/(1&minus;W&#x2081;&#x2081;)</text>
+<circle cx="501" cy="70" r="3.1" fill="#fff" stroke="#0d3b66" stroke-width="1.5"/>
+<text x="517" y="73" font-size="7.7" fill="#222">Separated sim. (n=30k)</text>
+<polygon points="501,89 498,95 504,95" fill="#c0392b" opacity="0.85"/>
+<text x="517" y="95" font-size="7.7" fill="#222">8 OpenML Naive FPRs</text>
+<text x="517" y="106" font-size="7.2" fill="#555">(floor = 0.300; q=1 is 0%)</text>
+<rect x="56" y="18" width="420" height="136" fill="none" stroke="#222" stroke-width="0.9"/>
+<text x="266.0" y="181" text-anchor="middle" font-size="8.8" fill="#111">Posterior purity W&#x2081;&#x2081; = P(Y = 1 | Y&#771; = 1)</text>
+<text x="15" y="86.0" text-anchor="middle" font-size="8.8" fill="#111" transform="rotate(-90 15 86.0)">Wrong-class FPR P(1 &isin; C(X) | Y = 0)</text></svg>

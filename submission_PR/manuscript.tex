@@ -1,0 +1,177 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,hyperref}
+\newtheorem{theorem}{Theorem}
+\journal{Pattern Recognition}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{The Noise-Induced False-Inclusion Phase Transition in Class-Conditional Conformal Prediction: Sharp Limits, Sample Complexity, and Fixed-Sequence De-Noising}
+
+\author[du]{Aman Githala\corref{cor1}}
+\ead{amangithala51@ce.du.ac.in}
+\cortext[cor1]{Corresponding author.}
+\affiliation[du]{organization={Computer Science, Faculty of Technology, University of Delhi}, city={New Delhi}, country={India}}
+
+\begin{abstract}
+Class-conditional (Mondrian) conformal prediction preserves rare-class coverage under imbalance but degrades under noisy calibration labels. Building on the linear CDF-mixture inversion of Sesia, Wang, and Tong (2025), we establish five results and benchmark against their published Algorithm 1 (unconditional), Algorithm 2 (bounded contamination matrix), and Algorithm 8 (PAC). First, we prove a noise-induced false-inclusion phase transition: under score separation and continuous wrong-class scores, naive Mondrian maintains zero false inclusion above posterior purity $1 - \alpha$, yet converges to at least $1 - \alpha/(1 - W_{kk})$ below it (reaching 100\% only with point mass at 1). Second, we state an iff dominance condition with binary Bayes immunity and K=3 and instance-dependent counterexamples. Third, we prove a fixed-parameter binary Le Cam sample-complexity lower bound. Fourth, Seq-DIM-CP combines mixture inversion with fixed-sequence Clopper-Pearson bounds for PAC validity without grid union bounds. Fifth, binary $\eta_1$-invariance reduces minority-class calibration to bounding only $\eta_0$ alongside the observed noisy prior. Across 48 OpenML (dataset, model, score) cells, Seq-DIM-CP beats PAC Algorithm 8 on 44/48 FPR cells (0 losses), while performing comparably to unconditional Algorithm 1 (37 wins, 9 losses). On bounded-noise intervals, Theorem 5 lowers mean OpenML FPR from 0.868 (Algorithm 2) to 0.457 (0.564 with estimated prior) and audited CIFAR-10H FPR from 1.000 to 0.277-0.308. Experiments with three fresh zero-overlap CIFAR-10 classifiers (61.5\%-72.8\% accuracy) also quantify real-human instance-dependent bias (+0.012 to +0.039) and show where naive Mondrian yields smaller multi-class sets.
+\end{abstract}
+
+\begin{keyword}
+Conformal prediction \sep Label noise \sep Class imbalance \sep Mondrian calibration \sep Partial identification \sep Uncertainty quantification
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+Split conformal prediction (CP) \cite{vovk2005,lei2018} converts classifier scores into prediction sets $C(X)$ with distribution-free coverage. Marginal CP guarantees $\mathbb{P}(Y \in C(X)) \ge 1-\alpha$ on average, which can mask low coverage on rare classes; class-conditional (Mondrian) CP calibrates a separate threshold $q_k$ per class \cite{vovk2005,romano2020}. Under label noise, Einbinder et al.~\cite{einbinder2024} showed that dispersive noise keeps standard CP conservative. Sesia, Wang, and Tong~\cite{sesia2025} derived the exact linear CDF-mixture inversion identity for label-conditional conformal classification under class-dependent contamination, introducing Algorithm~1 (unconditional label-conditional coverage), Algorithm~2 (bounded contamination matrix uncertainty), and Algorithm~8 (PAC calibration-conditional coverage, Section~A6.2 of \cite{sesia2025}), together with a CIFAR-10H evaluation. Penso, Goldberger, and Fetaya~\cite{penso2025} developed trace inversion for marginal coverage across many classes.
+
+This paper studies severe class imbalance with noisy calibration labels, addressing four questions: (1) the exact purity barrier $W_{kk} = 1 - \alpha$ and asymptotic wrong-class inclusion floor for naive Mondrian CP; (2) when stochastic dominance holds or breaks under exact Bayes scores versus instance-dependent false negatives; (3) the binary fixed-noise-rate sample-complexity floor separating valid from non-vacuous thresholds; and (4) whether exact fixed-sequence Clopper--Pearson bounds tighten PAC calibration-conditional inversion (vs.~Algorithm~8) and binary interval-bounded $\eta_0$ calibration (vs.~Algorithm~2).
+
+\section{Related Work}
+Split and Mondrian CP \cite{vovk2005,lei2018,romano2020} guarantee validity under exchangeability, with clustered CP \cite{ding2023} pooling across many clean rare classes. Under label noise, Einbinder et al.~\cite{einbinder2024} studied dispersive dominance; Penso and Goldberger~\cite{penso2024} designed noise-robust scores; Penso, Goldberger, and Fetaya~\cite{penso2025} introduced trace inversion for marginal coverage; Bortolotti et al.~\cite{bortolotti2025} analyzed noise-adaptive marginal guarantees; Feldman, Bates, and Romano~\cite{feldman2025} addressed corrupted/missing labels via uncertain imputation and re-weighting; and Graham-Knight et al.~\cite{grahamknight2024} integrated CP into imbalanced noisy learning. Our closest reference is Sesia, Wang, and Tong~\cite{sesia2025}, whose mixture identity (Eq.~\eqref{eq:mix}) we reuse directly and against whose Algorithms~1, 2, and 8 we benchmark throughout.
+
+\section{Setup and Linear Mixture Identity}
+Let $(X,Y)$ follow a clean distribution on $\mathcal{X}\times\{1,\ldots,K\}$ with priors $\pi_j = \mathbb{P}(Y=j) > 0$. We observe $n$ i.i.d.\ noisy calibration pairs $(X_i,\tilde{Y}_i)$ under class-conditional noise ($\tilde{Y} \perp X \mid Y$) with invertible row-stochastic transition matrix $T_{jk} = \mathbb{P}(\tilde{Y}=k \mid Y=j)$. Let $\tilde{\pi}_k = \sum_j \pi_j T_{jk}$ and $W_{kj} := \mathbb{P}(Y=j \mid \tilde{Y}=k) = \pi_j T_{jk}/\tilde{\pi}_k$. For conformity scores $s(x,\ell) \in [0,1]$ (smaller means more conforming), $C(x)=\{\ell: s(x,\ell)\le q_\ell\}$. Defining $M_{j,\ell}(t):=\mathbb{P}(s(X,\ell)\le t\mid Y=j)$ and $\tilde{M}_{k,\ell}(t):=\mathbb{P}(s(X,\ell)\le t\mid \tilde{Y}=k)$, total probability yields \cite{sesia2025}:
+\begin{equation}\label{eq:mix}
+\tilde{M}(t) = W M(t) \implies M_{\ell,\ell}(t) = \sum_{k=1}^{K} (W^{-1})_{\ell,k}\,\tilde{M}_{k,\ell}(t).
+\end{equation}
+For $K=2$, write $\eta_0 := T_{01}$, $\eta_1 := T_{10}$, $\tau := 1-\eta_0-\eta_1 > 0$, $n_k = \sum_i \mathbf{1}[\tilde{Y}_i=k]$, and $S_{k,\ell}(t)=\sum_{i:\tilde{Y}_i=k}\mathbf{1}[s(X_i,\ell)\le t]$.
+
+\section{Theoretical Results}
+
+\begin{theorem}[Noise-Induced False-Inclusion Phase Transition]
+Let $\alpha\in(0,1)$ and $W_{kk}<1$, and denote $\bar{M}_{-k,k}(t):=\sum_{j\neq k}[W_{kj}/(1-W_{kk})]M_{j,k}(t)$. Let $\hat{q}_k^{\mathrm{naive}}$ be the split-conformal quantile computed on the $n_k$ calibration points with $\tilde{Y}_i=k$. Suppose $\sup_{j\neq k}M_{j,k}(1-\delta)=0$ for some $\delta\in(0,1)$. Then as $n_k\to\infty$:
+\begin{enumerate}
+\item If $W_{kk}>1-\alpha$ and $M_{k,k}(1-\delta)>(1-\alpha)/W_{kk}$, then $\hat{q}_k^{\mathrm{naive}}\le 1-\delta$ a.s.\ eventually, yielding zero asymptotic wrong-class inclusion ($\bar{M}_{-k,k}(\hat{q}_k^{\mathrm{naive}})=0$).
+\item If $W_{kk}<1-\alpha$, then $\hat{q}_k^{\mathrm{naive}}\ge 1-\delta$ a.s.\ eventually. If both $M_{k,k}$ and $\bar{M}_{-k,k}$ are continuous on $[1-\delta,1]$ with $\bar{M}_{-k,k}$ strictly increasing on $[1-\delta,1]$ and $M_{k,k}(1)=\bar{M}_{-k,k}(1)=1$, then $\hat{q}_k^{\mathrm{naive}}\to t^*$ a.s., where $t^*\in(1-\delta,1)$ uniquely solves $W_{kk}M_{k,k}(t^*)+(1-W_{kk})\bar{M}_{-k,k}(t^*)=1-\alpha$, so
+\[\bar{M}_{-k,k}(\hat{q}_k^{\mathrm{naive}}) \longrightarrow \frac{1-\alpha-W_{kk}M_{k,k}(t^*)}{1-W_{kk}} \ge 1 - \frac{\alpha}{1-W_{kk}},\]
+with equality when $M_{k,k}(1-\delta)=1$ (for $K=2$, this equals $\mathbb{P}(1\in C_{\mathrm{naive}}(X)\mid Y=0)$ identically). Inclusion reaches 100\% only if wrong-class scores place a point mass exceeding $\alpha/(1-W_{kk})$ at $t=1$, or as $W_{kk}\to 0$.
+\item For $K=2$, $W_{11}=1-\alpha$ occurs at $\eta_0^* = [\alpha/(1-\alpha)][\pi_1/(1-\pi_1)](1-\eta_1)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Write $\tilde{M}_{k,k}(t)=W_{kk}M_{k,k}(t)+(1-W_{kk})\bar{M}_{-k,k}(t)$ and apply Glivenko--Cantelli to $\hat{\tilde{M}}_{k,k}$. Part~(1) uses $\tilde{M}_{k,k}(1-\delta)>1-\alpha$. In part~(2), $\tilde{M}_{k,k}(1-\delta)\le W_{kk}<1-\alpha<1=\tilde{M}_{k,k}(1)$; continuity of both $M_{k,k}$ and $\bar{M}_{-k,k}$ with strict monotonicity of $\bar{M}_{-k,k}$ yields a unique root $t^*\in(1-\delta,1)$ by the intermediate value theorem, and bracketing $t^*\pm\varepsilon$ with $M_{k,k}(t^*)\le 1$ finishes the limit. Part~(3) rearranges $W_{11}=1-\alpha$.
+\end{proof}
+
+\begin{theorem}[Under-Coverage vs.\ Over-Coverage Condition]
+Under class-conditional noise with $W_{kk}<1$, stochastic dominance $\tilde{M}_{k,k}(t)\le M_{k,k}(t)$ for all $t$ \cite{einbinder2024} holds iff $\bar{M}_{-k,k}(t)\le M_{k,k}(t)$ for all $t\in[0,1]$. Moreover: (1) for $K=2$ and Bayes score $s(x,k)=1-\mathbb{P}(Y=k\mid X=x)$, this holds unconditionally whenever $\eta_0+\eta_1<1$; (2) for $K=3$ exact Bayes scores, there exists a distribution with $T_{21}=0.80$ yielding $\tilde{M}_{1,1}(0.50)-M_{1,1}(0.50)=+0.0644$ (naive coverage $0.8148$ vs.\ target $0.86$, while every valid calibrator including the clean oracle must include class~1 on all inputs); (3) for $K=2$ with $\eta_0=0$ ($W_{11}=1$), instance-dependent false negatives dropping hard positives give $\tilde{M}_{1,1}(0.5)=0.7692>0.5000$.
+\end{theorem}
+\begin{proof}
+Factor $\tilde{M}_{k,k}(t)-M_{k,k}(t)=(1-W_{kk})[\bar{M}_{-k,k}(t)-M_{k,k}(t)]$. For (1), let $p(X)=\mathbb{P}(Y=1\mid X)$ and $u=1-t$. From $\mathbb{E}[p\mathbf{1}_{p\ge u}]\ge u\mathbb{P}(p\ge u)$ and $\mathbb{E}[p\mathbf{1}_{p<u}]\le u\mathbb{P}(p<u)$, cross-multiplying, adding $\mathbb{P}(p\ge u,Y=1)\mathbb{P}(p\ge u,Y=0)$, and dividing by $\pi_1\pi_0$ gives $M_{1,1}(t)\ge M_{0,1}(t)$. For (2), take regions $R_0,R_1$ (mass $0.5$ each) with $\mathbb{P}(Y\mid R_0)=(0.55,0.45,0)$, $\mathbb{P}(Y\mid R_1)=(0.125,0,0.875)$, and $T_{21}=0.80, T_{22}=0.20, T_{11}=T_{33}=1$. For (3), let half of positives be easy ($s=0.1$) and half hard ($s=0.8$, dropped w.p.\ $0.70$).
+\end{proof}
+
+\begin{theorem}[Fixed-Parameter Binary Sample-Complexity Lower Bound]
+Fix known binary $(\pi_0,\pi_1,\eta_0,\eta_1)$ with $\tau>0$, $\alpha\in(0,1)$, $\gamma\in(0,\min(\alpha,1-\alpha))$, and $\delta,\beta\in(0,1/2)$. On two-atom laws $\{a,b\}$ with $s(a,1)<t_0<s(b,1)$, $M_{1,1}^{(0)}(t_0)=1-\alpha-\gamma$, $M_{1,1}^{(1)}(t_0)=1-\alpha+\gamma$, $P_0^{(0)}(a)=1/2$, and $2\gamma\pi_1\eta_1/[\pi_0(1-\eta_0)]<1/2$, any calibrator valid w.p.\ $\ge 1-\delta$ on $P^{(0)}$ and outputting $\hat{q}_1\le t_0$ w.p.\ $\ge 1-\beta$ on $P^{(1)}$ obeys
+\[n \ge \frac{\mathrm{kl}(1-\beta,\delta)}{\mathrm{KL}(\tilde{P}^{(1)}\|\tilde{P}^{(0)})} \ge \frac{(W^{-1}_{1,1})^2 v_1^{(0)}}{4\tilde{\pi}_1\gamma^2}\,\mathrm{kl}(1-\beta,\delta),\]
+where $W^{-1}_{1,1}=(1-\eta_0)\tilde{\pi}_1/(\pi_1\tau)$ and $v_1^{(0)}=\tilde{M}_{1,1}^{(0)}(t_0)(1-\tilde{M}_{1,1}^{(0)}(t_0))$.
+\end{theorem}
+\begin{proof}
+Set $P_0^{(1)}(a)=1/2 - 2\gamma\pi_1\eta_1/[\pi_0(1-\eta_0)]$. The $\tilde{Y}=0$ laws agree while the $\tilde{Y}=1$ atom mass shifts by $\Delta=2\gamma\tilde{\pi}_1/W^{-1}_{1,1}$. Applying the KL data-processing inequality \cite{kaufmann2016} on $\{\hat{q}_1\le t_0\}$ and $\mathrm{KL}\le \chi^2 = \Delta^2/(\tilde{\pi}_1 v_1^{(0)})$ completes the proof. (This is a fixed-parameter two-point bound, not a general unknown-$T$ minimax rate.)
+\end{proof}
+
+\begin{theorem}[Fixed-Sequence Exact Inversion: Seq-DIM-CP]
+Fix a deterministic descending grid $1=t_1>\cdots>t_G\ge 0$ and $\alpha,\delta\in(0,1)$. For each class $\ell$, write $a_k=(W^{-1})_{\ell,k}$ and select $\delta_{\ell,k}>0$ depending only on $(W^{-1},n_1,\ldots,n_K)$ with $\sum_k\delta_{\ell,k}=\delta/K$ (minimizing $\sum_k |a_k|\sqrt{\ln(1/\delta_{\ell,k})/(2n_k)}$). Define
+\[L_\ell(t_r):=\sum_{a_k>0} a_k\,\mathrm{Beta}^{-1}(\delta_{\ell,k}; S_{k,\ell}(t_r), n_k-S_{k,\ell}(t_r)+1) + \sum_{a_k<0} a_k\,\mathrm{Beta}^{-1}(1-\delta_{\ell,k}; S_{k,\ell}(t_r)+1, n_k-S_{k,\ell}(t_r)),\]
+with boundary values $0$ at $S=0$ and $1$ at $S=n_k$. Output $\hat{q}_\ell^{\mathrm{SeqDIM}}:=t_{r^*-1}$ where $r^*$ is the first index with $L_\ell(t_r)<1-\alpha$ (or $1$ if $r^*=1$). Conditioned on $(n_1,\ldots,n_K)$ (and unconditionally by the tower property), with no union bound over $G$, $\mathbb{P}_{\mathcal{D}_{\mathrm{cal}}}(\forall\ell: \mathbb{P}(Y\in C_{\mathrm{SeqDIM}}(X)\mid Y=\ell,\mathcal{D}_{\mathrm{cal}})\ge 1-\alpha)\ge 1-\delta$.
+\end{theorem}
+\begin{proof}
+Let $r_0=\min\{r: M_{\ell,\ell}(t_r)<1-\alpha\}$. Monotonicity of $M_{\ell,\ell}$ and downward stopping imply any invalid output requires $L_\ell(t_{r_0})\ge 1-\alpha$ \cite{marcus1976,angelopoulos2025ltt}. Exact Clopper--Pearson limits \cite{clopper1934} for independent Binomials $S_{k,\ell}(t_{r_0})$ and union bounds over $k$ and $\ell$ complete the proof.
+\end{proof}
+
+\begin{theorem}[Binary $\eta_1$-Invariance and Corner-Attained Bounds]
+Under binary class-conditional noise with $\eta_0+\eta_1<1$ and $\pi_1>0$ (so $\eta_0<\tilde{\pi}_1$),
+\begin{equation}\label{eq:eta1inv}
+M_{1,1}(t) = \tilde{M}_{1,1}(t) + \frac{\eta_0(1-\tilde{\pi}_1)}{\tilde{\pi}_1-\eta_0}\,\big(\tilde{M}_{1,1}(t)-\tilde{M}_{0,1}(t)\big),
+\end{equation}
+so $\eta_1$ enters only implicitly via the observable prior $\tilde{\pi}_1$. Since $c(\eta_0,\tilde{\pi}_1):=\eta_0(1-\tilde{\pi}_1)/(\tilde{\pi}_1-\eta_0)$ strictly increases in $\eta_0$ and decreases in $\tilde{\pi}_1$, on any box $[e_{\mathrm{lo}},e_{\mathrm{hi}}]\times[p_{\mathrm{lo}},p_{\mathrm{hi}}]$ with $e_{\mathrm{hi}}<p_{\mathrm{lo}}$ and valid $l_1\le\tilde{M}_{1,1}(t)$, $u_0\ge\tilde{M}_{0,1}(t)$, we have $M_{1,1}(t)\ge l_1+\min\{c(e_{\mathrm{lo}},p_{\mathrm{hi}})(l_1-u_0),\, c(e_{\mathrm{hi}},p_{\mathrm{lo}})(l_1-u_0)\}$. Replacing $[p_{\mathrm{lo}},p_{\mathrm{hi}}]$ by a Clopper--Pearson CI for $n_1/n$ at $\delta_\pi$ ($\delta_\pi+\delta_1+\delta_0=\delta$) gives finite-sample validity without knowing $\tilde{\pi}_1$ or $\eta_1$.
+\end{theorem}
+\begin{proof}
+Substitute $\pi_1\tau=\tilde{\pi}_1-\eta_0$ into Eq.~\eqref{eq:mix} to obtain Eq.~\eqref{eq:eta1inv}. Since $\partial c/\partial\eta_0>0$ and $\partial c/\partial\tilde{\pi}_1<0$, the affine map $c\mapsto l_1+c(l_1-u_0)$ achieves its minimum at an endpoint.
+\end{proof}
+
+\section{Experiments}
+We benchmark against published Algorithms~1 (unconditional), 2 (bounded $V$, $\hat{\zeta}_1=0$ for $K=2$), and 8 (PAC) of Sesia, Wang, and Tong~\cite{sesia2025}, reporting actual false-inclusion rate $\mathrm{FPR}=\mathbb{P}(k\in C(X)\mid Y\neq k)$, literal $\mathbb{P}(\hat{q}_k=1)$, mean set size, and singleton rate. (Full tables for Theorem~1 verification, sample-size scaling, $K=3$ counterexample, and known-noise OpenML appear in the accompanying PDF and CSV archive.)
+
+\begin{table}[h]\centering\scriptsize
+\caption{Bounded-$\eta_0$ comparison on 8 OpenML benchmarks ($\pm 30\%$ box, 20 splits). Alg~2 receives known $\tilde{\pi}_1$ and $\alpha_V=0$.}
+\begin{tabular}{lccccc}\toprule
+Dataset & Alg 2 FPR ($q=1$) & Alg 2 Cov & PartID-KP FPR ($q=1$) & PartID-EP FPR ($q=1$) & PartID-EP Cov \\\midrule
+\texttt{pendigits\_9} & 0.768 (0\%) & 1.000 & 0.170 (15\%) & 0.365 (35\%) & 0.992 \\
+\texttt{letter\_A} & 0.844 (0\%) & 1.000 & 0.261 (25\%) & 0.411 (40\%) & 0.987 \\
+\texttt{page-blocks} & 0.945 (0\%) & 1.000 & 0.303 (20\%) & 0.608 (55\%) & 0.995 \\
+\texttt{optdigits\_8} & 0.921 (0\%) & 1.000 & 0.369 (30\%) & 0.542 (50\%) & 0.993 \\
+\texttt{bank\_mkt} & 0.579 (0\%) & 0.995 & 0.265 (0\%) & 0.276 (0\%) & 0.956 \\
+\texttt{satimage\_c4} & 0.884 (0\%) & 1.000 & 0.379 (10\%) & 0.400 (10\%) & 0.985 \\
+\texttt{wine\_white\_hi} & 1.000 (100\%) & 1.000 & 0.908 (75\%) & 0.908 (75\%) & 0.994 \\
+\texttt{mammography} & 1.000 (100\%) & 1.000 & 1.000 (100\%) & 1.000 (100\%) & 1.000 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h]\centering\scriptsize
+\caption{Complete 6-class \texttt{satimage} ablation ($W_{33}=0.616$, $\alpha=0.10$, $\delta=0.05$, 20 splits) across \texttt{1-p}, APS \cite{romano2020}, and RAPS \cite{angelopoulos2021raps}.}
+\begin{tabular}{llccccc}\toprule
+Model & Score & Naive Size (Sing.) & Alg 8 Size ($q=1$) & Alg 1 Size ($q=1$) & Seq-DIM Size (Sing., $q=1$) & Cls 3 Cov \\\midrule
+XGBoost & \texttt{1-p} & 1.57 (52\%) & 2.92 (27.5\%) & 1.98 (16.7\%) & 1.97 (15\%, 15.8\%) & 0.998 \\
+XGBoost & \texttt{APS} & 1.68 (44\%) & 3.11 (27.5\%) & 2.07 (16.7\%) & 2.10 (11\%, 16.7\%) & 0.996 \\
+XGBoost & \texttt{RAPS} & 1.63 (43\%) & 3.33 (31.7\%) & 2.08 (16.7\%) & 1.71 (38\%, 0.8\%) & 0.994 \\
+LogReg & \texttt{1-p} & 1.68 (43\%) & 3.23 (30.8\%) & 2.08 (16.7\%) & 1.79 (34\%, 5.8\%) & 0.993 \\
+LogReg & \texttt{APS} & 1.79 (36\%) & 3.31 (30.8\%) & 2.19 (16.7\%) & 2.05 (18\%, 10.8\%) & 0.994 \\
+LogReg & \texttt{RAPS} & 1.70 (36\%) & 3.38 (33.3\%) & 2.15 (16.7\%) & 1.76 (31\%, 0.0\%) & 0.982 \\
+MLP & \texttt{1-p} & 1.63 (46\%) & 3.14 (28.3\%) & 2.05 (16.7\%) & 1.69 (42\%, 2.5\%) & 0.995 \\
+MLP & \texttt{APS} & 1.79 (38\%) & 3.29 (30.8\%) & 2.21 (16.7\%) & 1.95 (29\%, 5.8\%) & 0.994 \\
+MLP & \texttt{RAPS} & 1.71 (37\%) & 3.35 (30.0\%) & 2.17 (16.7\%) & 1.70 (38\%, 0.0\%) & 0.986 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h]\centering\scriptsize
+\caption{Full 10-class CIFAR-10H \cite{peterson2019} across three fresh zero-overlap vision classifiers trained strictly on CIFAR-10 train (20 splits). \emph{W.Avg} denotes worst class coverage averaged over 20 splits.}
+\begin{tabular}{llccccc}\toprule
+Model (Acc) & $\alpha$/Score & Naive Size (W.Avg) & Alg 8 Size ($q=1$) & Alg 1 Size ($q=1$) & Seq-DIM Size (Sing., $q=1$) & Worst Avg Cls \\\midrule
+LinearLR (61.5\%) & 0.10/\texttt{1-p} & 3.00 (0.904) & 4.91 (0\%) & 3.24 (0\%) & 3.40 (12.2\%, 0.0\%) & 0.928 \\
+LinearLR (61.5\%) & 0.10/\texttt{RAPS} & 3.20 (0.896) & 5.91 (0\%) & 3.51 (0\%) & 3.66 (5.0\%, 0.0\%) & 0.924 \\
+LinearLR (61.5\%) & 0.05/\texttt{1-p} & 4.09 (0.957) & 10.00 (100\%) & 5.21 (0\%) & 4.94 (3.5\%, 0.0\%) & 0.973 \\
+LinearLR (61.5\%) & 0.05/\texttt{RAPS} & 4.46 (0.946) & 10.00 (100\%) & 6.28 (0\%) & 5.57 (0.0\%, 0.0\%) & 0.973 \\
+Nystr\"{o}m-RBF (65.4\%) & 0.10/\texttt{1-p} & 2.69 (0.908) & 4.37 (0\%) & 2.90 (0\%) & 3.04 (16.9\%, 0.0\%) & 0.931 \\
+Nystr\"{o}m-RBF (65.4\%) & 0.10/\texttt{RAPS} & 2.92 (0.903) & 5.07 (0\%) & 3.14 (0\%) & 3.26 (12.3\%, 0.0\%) & 0.927 \\
+Nystr\"{o}m-RBF (65.4\%) & 0.05/\texttt{1-p} & 3.67 (0.950) & 10.00 (100\%) & 4.53 (0\%) & 4.28 (7.2\%, 0.0\%) & 0.968 \\
+Nystr\"{o}m-RBF (65.4\%) & 0.05/\texttt{RAPS} & 4.02 (0.955) & 10.00 (100\%) & 5.49 (0\%) & 4.87 (0.1\%, 0.0\%) & 0.972 \\
+2-MLP ens. (72.8\%) & 0.10/\texttt{1-p} & 2.06 (0.908) & 3.23 (0\%) & 2.12 (0\%) & 2.22 (36.6\%, 0.0\%) & 0.921 \\
+2-MLP ens. (72.8\%) & 0.10/\texttt{APS} & 2.36 (0.903) & 3.45 (0\%) & 2.45 (0\%) & 2.55 (32.5\%, 0.0\%) & 0.921 \\
+2-MLP ens. (72.8\%) & 0.10/\texttt{RAPS} & 2.28 (0.898) & 4.08 (0\%) & 2.39 (0\%) & 2.49 (25.8\%, 0.0\%) & 0.922 \\
+2-MLP ens. (72.8\%) & 0.05/\texttt{1-p} & 2.92 (0.954) & 10.00 (100\%) & 3.39 (0\%) & 3.32 (20.5\%, 0.0\%) & 0.967 \\
+2-MLP ens. (72.8\%) & 0.05/\texttt{APS} & 3.14 (0.958) & 10.00 (100\%) & 3.62 (0\%) & 3.59 (19.0\%, 1.0\%) & 0.968 \\
+2-MLP ens. (72.8\%) & 0.05/\texttt{RAPS} & 3.30 (0.957) & 10.00 (100\%) & 4.45 (0\%) & 4.02 (0.2\%, 0.0\%) & 0.971 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h]\centering\scriptsize
+\caption{Mean across 8 OpenML benchmarks $\times$ 3 models $\times$ 2 scores (20 splits/cell). vs.~Alg~8: FPR 44/4/0 (W/T/L), $q=1$ 25/21/2. vs.~Alg~1: FPR 37/2/9, $q=1$ 5/25/18.}
+\begin{tabular}{llccccc}\toprule
+Model & Score & Naive FPR ($q=1$) & Alg 8 FPR ($q=1$) & Alg 1 FPR ($q=1$) & Seq-DIM FPR ($q=1$) & Seq-DIM Cov \\\midrule
+XGBoost & \texttt{1-p} & 0.405 (0\%) & 0.534 (40.6\%) & 0.330 (16.9\%) & 0.290 (19.4\%) & 0.953 \\
+XGBoost & \texttt{APS} & 0.438 (0\%) & 0.562 (36.9\%) & 0.368 (20.6\%) & 0.392 (31.2\%) & 0.959 \\
+LogReg & \texttt{1-p} & 0.506 (0\%) & 0.663 (48.1\%) & 0.478 (21.2\%) & 0.421 (15.0\%) & 0.956 \\
+LogReg & \texttt{APS} & 0.549 (0\%) & 0.729 (48.1\%) & 0.564 (20.0\%) & 0.579 (35.0\%) & 0.961 \\
+MLP & \texttt{1-p} & 0.486 (0\%) & 0.592 (45.0\%) & 0.416 (21.9\%) & 0.344 (4.4\%) & 0.948 \\
+MLP & \texttt{APS} & 0.517 (0\%) & 0.645 (46.2\%) & 0.473 (21.9\%) & 0.449 (15.6\%) & 0.953 \\
+\bottomrule\end{tabular}\end{table}
+
+\section{Discussion and Limitations}
+Theorem~1 characterizes naive Mondrian failure as the exact asymptotic wrong-class floor $1-\alpha/(1-W_{kk})$ under separation and continuity. For PAC calibration-conditional validity under class-conditional noise, Seq-DIM-CP outperforms published Alg~8 in 44/48 strict OpenML FPR cells (0 losses) and avoids collapse on all 7/7 $\alpha=0.05$ CIFAR-10H settings (also outperforming unconditional Alg~1 on 7/7 $\alpha=0.05$ vision settings and 8/9 \texttt{satimage} cells). Under interval-bounded $\eta_0$, Theorem~5 beats published Alg~2 (verified to exact 0.00 threshold agreement on 120/120 audited \texttt{dog\_rare5} splits against \texttt{github.com/msesia/conformal-label-noise}) across every positive box width (0.232 vs.~0.781 at $\pm 30\%$; audited CIFAR-10H 0.277--0.308 vs.~1.000). Optimistic \texttt{Adaptive+} (Eq.~(19) of \cite{sesia2025}) is excluded from the main distribution-free tables because its Proposition~2 guarantee requires an extra dominance condition $\inf_t\Delta_k(t)\ge\delta(n_k,n_*)-(1-\alpha)/n_k$ that fails under Theorem~2's counterexamples; on audited \texttt{dog\_rare5}, \texttt{Adaptive+ (CI)} falls back to naive Mondrian (FPR 0.273--0.282, coverage 0.942--0.949). Under mild dispersive noise (\texttt{satimage} $K=6$, CIFAR-10H $\alpha=0.10$), naive Mondrian or Alg~1 can produce smaller sets (with naive worst-class coverage $\ge 0.896$ on CIFAR-10H). Crucially, our PAC guarantee does not hold on real human-noise CIFAR-10H because human mistakes violate class-conditional independence: Eq.~\eqref{eq:mix} exhibits $+0.012$ to $+0.039$ bias and mean coverage falls below target on \texttt{cat} (0.939 vs.~0.950), \texttt{dog} (0.940 vs.~0.950), \texttt{cat\_rare5} (0.886 vs.~0.900), and \texttt{dog\_rare5} (0.892 vs.~0.900) (cf.~\cite{feldman2025}). Other limitations include the known-noise assumption of SeqDIM\_Opt, the fixed-parameter binary scope of Theorem~3, and HOG/color CIFAR-10 backbones (61.5\%--72.8\% accuracy).
+
+\section*{CRediT authorship contribution statement}
+\textbf{Aman Githala:} Conceptualization, Methodology, Software, Validation, Formal analysis, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+No external funding was received for this work.
+
+\section*{Data and code availability}
+All datasets are publicly available from OpenML, CIFAR-10, and CIFAR-10H. Complete reproducible Python scripts, archived CSV results, and the authors-code verification script are available at \url{https://github.com/Aman-Git-hala/seq-dim-cp}.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work, the author used Google Antigravity in order to assist with drafting code, analysis, and manuscript preparation. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

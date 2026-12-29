@@ -1,0 +1,5 @@
+- Exact naive Mondrian false-inclusion floor proved as 1 - alpha / (1 - W_kk).
+- Binary Bayes immunity proved alongside K=3 and instance-dependent failures.
+- Fixed-sequence Clopper-Pearson beats PAC Alg 8 on 44/48 OpenML FPR cells.
+- Binary eta_1-invariance lowers bounded-noise FPR vs Alg 2 (0.457 vs 0.868).
+- Three fresh CIFAR-10 models expose human instance-dependent bias (+0.01-0.04).

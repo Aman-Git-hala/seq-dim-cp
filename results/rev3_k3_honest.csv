@@ -1,0 +1,6 @@
+method,mean_cov,p_valid,mean_fpr,frac_all_incl
+OracleClean,1.0,1.0,1.0,1.0
+NaiveMondrian,0.814814814814815,0.0,0.339622641509434,0.0
+Sesia2024_Alg1,1.0,1.0,1.0,1.0
+Sesia2024_Alg8,1.0,1.0,1.0,1.0
+SeqDIM_Opt,1.0,1.0,1.0,1.0

@@ -1,0 +1,3 @@
+exp,target,naive_mean_cov,naive_p_valid,seq_mean_cov,seq_p_valid
+K3_Bayes_Undercov,0.86,0.814815,0.0,1.0,1.0
+K2_InstDep_FN,0.75,0.62625,0.2525,,

@@ -1,0 +1,7 @@
+Declaration of interests
+
+Manuscript title: The Noise-Induced False-Inclusion Phase Transition in Class-Conditional Conformal Prediction: Sharp Limits, Sample Complexity, and Fixed-Sequence De-Noising
+
+Author: Aman Githala (Computer Science, Faculty of Technology, University of Delhi, amangithala51@ce.du.ac.in)
+
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
